@@ -187,10 +187,6 @@ function auth(mode) {
           </span>
         </div>
 
-        <div class="notice">
-          Prototype authentication only. A secure backend is required
-          before real student accounts can be used.
-        </div>
       </form>
     </div>
   `;
