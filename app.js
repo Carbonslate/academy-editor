@@ -5,7 +5,7 @@ const state = {
   user: JSON.parse(sessionStorage.getItem('classroom_user') || 'null'),
   view: 'home',
   classes: JSON.parse(localStorage.getItem('classroom_classes') || '[]'),
-  demoUsers: [],
+  Users: [],
   editor: null,
   currentClass: null
 };
@@ -589,8 +589,8 @@ document.addEventListener('submit', e => {
   const d = Object.fromEntries(new FormData(e.target));
 
   if (state.view === 'signup') {
-    if (state.demoUsers.some(u => u.email === d.email)) {
-      toast('This email is already registered in this demo session.');
+    if (state.Users.some(u => u.email === d.email)) {
+      toast('This email is already registered.');
       return;
     }
 
@@ -601,7 +601,7 @@ document.addEventListener('submit', e => {
       role: d.role
     };
 
-    state.demoUsers.push(user);
+    state.Users.push(user);
 
     state.user = {
       name: user.name,
@@ -610,7 +610,7 @@ document.addEventListener('submit', e => {
     };
 
   } else {
-    const user = state.demoUsers.find(
+    const user = state.Users.find(
       u => u.email === d.email && u.password === d.password
     );
 
